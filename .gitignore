@@ -1,0 +1,16 @@
+# Secrets and key material: never commit
+.env
+*.pem
+*.key
+certs/
+*.db
+*.db-journal
+data/
+
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.log
