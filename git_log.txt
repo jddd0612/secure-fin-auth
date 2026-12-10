@@ -1,0 +1,76 @@
+﻿* commit 0834a16845c8102904f8a6302319ae946125a551 (HEAD -> master)
+| Author: Lee Jun Da <leejunda0612@gmail.com>
+| Date:   Tue Dec 8 16:39:25 2026 +0800
+| 
+|     test(docs): add security regression suite, scan scripts, ASVS traceability, and README
+| 
+|  .env.example                  |  36 ++++++++
+|  README.md                     | 187 ++++++++++++++++++++++++++++++++++++++++
+|  docs/.gitkeep                 |   0
+|  docs/ASVS_traceability.md     |  47 ++++++++++
+|  docs/remediation_template.md  |  29 +++++++
+|  docs/test_plan.md             |  45 ++++++++++
+|  scripts/package_submission.py |  89 +++++++++++++++++++
+|  scripts/run_https.py          |  34 ++++++++
+|  scripts/security_scan.ps1     |  16 ++++
+|  scripts/security_scan.sh      |  14 +++
+|  scripts/seed_users.py         |  37 ++++++++
+|  tests/conftest.py             |  38 ++++++++
+|  tests/test_auth_flow.py       | 146 +++++++++++++++++++++++++++++++
+|  13 files changed, 718 insertions(+)
+| 
+* commit 3d8038b150b599fe5194d52b25dbbfad6bb46edc
+| Author: Lee Jun Da <leejunda0612@gmail.com>
+| Date:   Tue Dec 8 16:39:12 2026 +0800
+| 
+|     feat(security): RBAC ownership checks, redacted audit logs, rate limiting, and CSP headers
+| 
+|  app/api/admin.py          | 32 +++++++++++++++++++
+|  app/api/users.py          | 28 ++++++++++++++++
+|  app/core/audit.py         | 12 +++++++
+|  app/core/logging_utils.py | 63 ++++++++++++++++++++++++++++++++++++
+|  app/core/rate_limit.py    | 34 ++++++++++++++++++++
+|  app/main.py               | 78 +++++++++++++++++++++++++++++++++++++++++++++
+|  6 files changed, 247 insertions(+)
+| 
+* commit d491afa73b0db22080804b4a0b21679fc7c6f2c3
+| Author: Lee Jun Da <leejunda0612@gmail.com>
+| Date:   Tue Dec 8 16:38:58 2026 +0800
+| 
+|     feat(auth): registration, RS256 login, TOTP MFA, refresh rotation, and logout
+| 
+|  app/api/auth.py | 254 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  app/api/deps.py |  41 +++++++++
+|  2 files changed, 295 insertions(+)
+| 
+* commit f58706ab348449fba635f1109a4ac2247e55e6b6
+| Author: Lee Jun Da <leejunda0612@gmail.com>
+| Date:   Tue Dec 8 16:38:48 2026 +0800
+| 
+|     feat(crypto): Argon2id hashing, RS256 tokens, TOTP, and parameterised DB
+| 
+|  app/core/security.py  | 155 ++++++++++++++++++++++++++++++++++++
+|  app/db/database.py    | 206 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  app/models/schemas.py |  77 ++++++++++++++++++
+|  3 files changed, 438 insertions(+)
+| 
+* commit eb2c4250f77df5643dee0ebfdf99ef87d8c813f5
+| Author: Lee Jun Da <leejunda0612@gmail.com>
+| Date:   Tue Dec 8 16:38:38 2026 +0800
+| 
+|     feat(config): fail-closed settings and startup key validation
+| 
+|  app/core/config.py       | 62 ++++++++++++++++++++++++++++++++++++++++++++++
+|  scripts/generate_keys.py | 60 ++++++++++++++++++++++++++++++++++++++++++++
+|  2 files changed, 122 insertions(+)
+| 
+* commit db9c2e216de3e2d2f5af17db53588378a973b995
+  Author: Lee Jun Da <leejunda0612@gmail.com>
+  Date:   Tue Dec 8 16:36:20 2026 +0800
+  
+      feat(config): fail-closed settings and startup key validation
+  
+   .gitignore               | 16 ++++++++++++++++
+   requirements.txt         | 12 ++++++++++++
+   sonar-project.properties |  9 +++++++++
+   3 files changed, 37 insertions(+)
