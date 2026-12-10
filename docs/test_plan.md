@@ -36,7 +36,7 @@
 | TC-10 | Automated | `test_api_docs_disabled_by_default` | R10 | 404 for `/openapi.json` and `/docs` | `reports/pytest.log` |
 | MC-01 | Manual | Timing comparison: unknown user vs wrong password (20 samples each, same host) | R9 | Similar medians (Argon2 runs on both paths) | Team's timing sheet |
 | MC-02 | Manual | Passwords of 11, 12 and 129 characters on `/api/auth/register` | R1 | 422, 201 (if unique), 422 | Team's curl transcript |
-| MC-03 | Manual | Reuse the same TOTP code twice within one 30-second window | R1, R6 | Second use rejected (`auth.mfa_replay` audit event) | `GET /api/admin/audit-logs` output |
+| MC-03 | Manual | Reuse the same TOTP code twice within one 30-second window | R1, R6 | Second use rejected (`auth.mfa_failed` audit event) | `GET /api/admin/audit-logs` output |
 | MC-04 | Manual | Inspect `Set-Cookie` headers after login | R6, R7 | `HttpOnly; Secure; SameSite=Strict` on both cookies | Team's header capture |
 | MC-05 | Manual | Read `reports/server.log` and the audit log after a failed login with a known password | R8 | Password and tokens absent | Team's grep output |
 
