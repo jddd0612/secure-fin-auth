@@ -14,3 +14,7 @@ __pycache__/
 venv/
 .pytest_cache/
 *.log
+
+reports/
+dist/
+git_log.txt
